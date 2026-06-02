@@ -1,36 +1,77 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Personal Academic Website
 
-## Getting Started
+极简学术风格个人主页，基于 **Next.js 16 + Tailwind CSS v4**，支持静态导出到 **GitHub Pages**。
 
-First, run the development server:
+## 📋 功能特性
+
+- 🌓 明/暗主题切换
+- 📱 完全响应式（移动端友好）
+- ⚡ 静态生成（SSG），无服务器依赖
+- 📄 多页面结构：About / News / Publications / Experience / Sitemap
+
+## 🚀 快速开始
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install   # 安装依赖
+npm run dev   # 本地开发 → http://localhost:3000
+npm run build # 构建静态文件到 out/
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## ✏️ 内容填充指南
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+所有内容集中在 data/ 目录，无需修改页面代码：
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| 文件 | 说明 |
+|------|------|
+| data/profile.ts | 姓名、身份、简介、社交链接 |
+| data/news.ts | 最新动态列表 |
+| data/publications.ts | 论文列表（含 BibTeX） |
+| data/experience.ts | 实习/工作/教育经历 |
 
-## Learn More
+将个人照片命名为 photo.jpg 放入 public/ 目录即可。
 
-To learn more about Next.js, take a look at the following resources:
+## 🌐 部署到 GitHub Pages
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### Step 1：修改仓库名
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+编辑 .github/workflows/deploy.yml，将下面这行改为你的实际仓库名（不含斜杠）：
 
-## Deploy on Vercel
+```yaml
+NEXT_PUBLIC_BASE_PATH: /my-academic-site  # ← 改为你的仓库名
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+### Step 2：推送到 GitHub
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```bash
+git remote add origin https://github.com/YOUR_USERNAME/YOUR_REPO.git
+git push -u origin main
+```
+
+### Step 3：启用 GitHub Pages
+
+仓库 → Settings → Pages → Source: gh-pages 分支 / root
+
+Actions 自动构建完成后（约 1-2 分钟），访问：
+
+https://YOUR_USERNAME.github.io/YOUR_REPO
+
+## 📁 项目结构
+
+```
+my-academic-site/
+├── app/                      # 页面路由
+│   ├── layout.tsx
+│   ├── page.tsx              # About Me
+│   ├── news/page.tsx
+│   ├── publications/page.tsx
+│   ├── experience/page.tsx
+│   └── sitemap/page.tsx
+├── components/               # 共享组件
+├── data/                     # ← 在这里填写你的内容
+├── public/photo.jpg          # ← 替换为你的照片
+└── .github/workflows/deploy.yml  # CI/CD
+```
+
+## 🛠 Tech Stack
+
+Next.js 16 · Tailwind CSS v4 · next-themes · lucide-react
